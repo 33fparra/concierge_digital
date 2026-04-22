@@ -1,0 +1,492 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+  ogTitle?: string;
+}
+
+const {
+  title = 'Argos Mind — Concierge Digital Remoto con IA',
+  description = 'Servicio de concierge 100% digital y remoto con inteligencia artificial. Para hoteles, agencias de viajes y servicios VIP. Activación en 72 horas.',
+  ogTitle,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const isActive = (path: string) => currentPath === path || currentPath === `${path}/` ? 'active' : '';
+
+const langs = [
+  { code: 'es', label: 'Español' },
+  { code: 'en', label: 'English' },
+  { code: 'sq', label: 'Shqip' },
+  { code: 'ja', label: '日本語' },
+  { code: 'fr', label: 'Français' },
+  { code: 'de', label: 'Deutsch' },
+  { code: 'zh', label: '中文' },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={ogTitle || title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <title>{title}</title>
+    <link rel="stylesheet" href="/src/styles/global.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+
+  <body>
+
+    <!-- ===== NAVEGACIÓN ===== -->
+    <header class="nav" id="site-nav">
+      <div class="nav-inner">
+
+        <a href="/" class="nav-logo" aria-label="Argos Mind Inicio">
+          argos mind<span class="nav-logo-dot"></span>
+        </a>
+
+        <nav aria-label="Navegación principal">
+          <ul class="nav-links">
+            <li><a href="/servicios"     class={isActive('/servicios')}    data-i18n="nav.slots">Servicios</a></li>
+            <li><a href="/capacitacion"  class={isActive('/capacitacion')} data-i18n="nav.training">Capacitación</a></li>
+            <li><a href="/metodo"        class={isActive('/metodo')}       data-i18n="nav.method">Método</a></li>
+            <li><a href="/contacto"      class={isActive('/contacto')}     data-i18n="nav.contact">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <!-- Selector de idioma -->
+          <div class="lang-switcher" id="lang-switcher">
+            <button
+              class="lang-btn"
+              id="lang-btn"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-label="Cambiar idioma"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M2 12h20" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span id="lang-current">ES</span>
+              <svg class="lang-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="lang-dropdown" id="lang-dropdown" role="listbox" aria-label="Idiomas disponibles">
+              {langs.map(l => (
+                <button
+                  class="lang-option"
+                  data-lang={l.code}
+                  role="option"
+                  aria-selected="false"
+                >
+                  <span class="lang-option-code">{l.code.toUpperCase()}</span>
+                  <span class="lang-option-label">{l.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema">
+            <!-- Moon (visible en modo claro) -->
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <!-- Sun (visible en modo oscuro) -->
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <a href="/contacto" class="nav-cta" data-i18n="nav.cta">Consultar ahora</a>
+
+          <button
+            class="nav-hamburger"
+            id="nav-hamburger"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="nav-mobile-menu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Mobile menu -->
+    <nav class="nav-mobile-menu" id="nav-mobile-menu" aria-label="Menú móvil">
+      <a href="/"            class={isActive('/')}>Inicio</a>
+      <a href="/servicios"   class={isActive('/servicios')}>Servicios</a>
+      <a href="/capacitacion" class={isActive('/capacitacion')}>Capacitación</a>
+      <a href="/metodo"      class={isActive('/metodo')}>Método</a>
+      <a href="/contacto"    class={isActive('/contacto')}>Contacto</a>
+
+      <!-- Selector idioma mobile -->
+      <div class="lang-mobile-grid">
+        {langs.map(l => (
+          <button class="lang-mobile-opt lang-option" data-lang={l.code}>
+            <span class="lang-option-code">{l.code.toUpperCase()}</span>
+            <span class="lang-option-label">{l.label}</span>
+          </button>
+        ))}
+      </div>
+
+      <a href="/contacto" class="btn btn-primary">Consultar ahora</a>
+    </nav>
+
+    <!-- ===== CONTENIDO ===== -->
+    <main>
+      <slot />
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-brand-name">argos mind</p>
+            <p class="footer-brand-desc">
+              Concierge digital 100% remoto con inteligencia artificial para negocios de alto rendimiento.
+            </p>
+          </div>
+          <nav class="footer-links" aria-label="Pie de página">
+            <a href="/">Inicio</a>
+            <a href="/servicios">Servicios</a>
+            <a href="/capacitacion">Capacitación</a>
+            <a href="/metodo">Método</a>
+            <a href="/contacto">Contacto</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2026 Argos Mind. Todos los derechos reservados.</p>
+          <p class="footer-copy">Hospitality · Agencias de Viajes · Servicios VIP</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===== BOTÓN FLOTANTE WHATSAPP ===== -->
+    <a
+      href="https://wa.me/355688386450?text=Hola%2C%20me%20interesa%20saber%20m%C3%A1s%20sobre%20los%20servicios%20de%20Argos%20Mind."
+      class="wa-float"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contactar por WhatsApp"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="wa-float-icon" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      <span class="wa-float-label">WhatsApp</span>
+    </a>
+
+  </body>
+</html>
+
+<script>
+  import { applyLang, resolveInitialLang } from '../scripts/i18n.js';
+
+  // ---------- Scroll Reveal ----------
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+  );
+  document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+  // ---------- Language Dropdown (escritorio) ----------
+  const langBtn      = document.getElementById('lang-btn');
+  const langDropdown = document.getElementById('lang-dropdown');
+
+  langBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = langDropdown?.classList.contains('open');
+    langDropdown?.classList.toggle('open');
+    langBtn.setAttribute('aria-expanded', String(!isOpen));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('#lang-switcher')) {
+      langDropdown?.classList.remove('open');
+      langBtn?.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // ---------- Selección de idioma ----------
+  document.querySelectorAll('.lang-option').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lang = (btn as HTMLElement).dataset.lang ?? 'es';
+      applyLang(lang);
+      langDropdown?.classList.remove('open');
+      langBtn?.setAttribute('aria-expanded', 'false');
+      const mobileMenu = document.getElementById('nav-mobile-menu');
+      const hamburger  = document.getElementById('nav-hamburger');
+      if (mobileMenu?.classList.contains('open')) {
+        mobileMenu.classList.remove('open');
+        hamburger?.classList.remove('open');
+        hamburger?.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  // ---------- Mobile Menu ----------
+  const hamburger = document.getElementById('nav-hamburger');
+  const mobileMenu = document.getElementById('nav-mobile-menu');
+
+  hamburger?.addEventListener('click', () => {
+    const isOpen = mobileMenu?.classList.contains('open');
+    mobileMenu?.classList.toggle('open');
+    hamburger.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', String(!isOpen));
+    document.body.style.overflow = isOpen ? '' : 'hidden';
+  });
+
+  mobileMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger?.classList.remove('open');
+      hamburger?.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ---------- Dark Mode ----------
+  const themeToggle = document.getElementById('theme-toggle');
+  const applyTheme = (theme: string) => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    localStorage.setItem('theme', theme);
+  };
+  const savedTheme = localStorage.getItem('theme') ??
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  applyTheme(savedTheme);
+  themeToggle?.addEventListener('click', () => {
+    applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+  });
+
+  // ---------- Idioma inicial ----------
+  resolveInitialLang().then(applyLang);
+</script>
+
+<style is:global>
+  @import '/src/styles/global.css';
+
+  /* ── Theme Toggle ───────────────────────────────────────── */
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    transition: var(--t-fast);
+    flex-shrink: 0;
+  }
+  .theme-toggle:hover {
+    color: var(--text);
+    border-color: var(--border);
+    background: var(--bg-subtle);
+  }
+  /* Moon visible en modo claro, sun en oscuro */
+  .theme-toggle .icon-sun  { display: none; }
+  .theme-toggle .icon-moon { display: block; }
+  html.dark .theme-toggle .icon-sun  { display: block; }
+  html.dark .theme-toggle .icon-moon { display: none; }
+
+  /* ── Botón flotante WhatsApp ─────────────────────────────── */
+  .wa-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1a1a1f;
+    color: white;
+    border-radius: 50px;
+    padding: 14px 20px 14px 16px;
+    text-decoration: none;
+    box-shadow:
+      0 8px 28px -4px rgba(0,0,0,0.32),
+      0 0 0 1px rgba(255,255,255,0.08);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    animation: wa-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.2s both;
+  }
+
+  @keyframes wa-enter {
+    from { opacity: 0; transform: translateY(16px) scale(0.9); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .wa-float:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 16px 40px -8px rgba(0,0,0,0.38),
+      0 0 0 1px rgba(255,255,255,0.12);
+    background: #25212b;
+  }
+
+  .wa-float-icon {
+    color: #25d366;
+    flex-shrink: 0;
+  }
+
+  .wa-float-label {
+    display: none;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 480px) {
+    .wa-float-label { display: block; }
+  }
+
+  @media (max-width: 479px) {
+    .wa-float {
+      padding: 14px;
+      border-radius: 50%;
+      bottom: 20px;
+      right: 20px;
+    }
+  }
+
+  /* ── Language Switcher ───────────────────────────────────── */
+  .lang-switcher { position: relative; }
+
+  .lang-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: var(--r-pill);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    cursor: pointer;
+    transition: var(--t-fast);
+    white-space: nowrap;
+  }
+
+  .lang-btn:hover {
+    background: var(--bg-subtle);
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  .lang-chevron { transition: transform 0.2s ease; }
+  .lang-btn[aria-expanded="true"] .lang-chevron { transform: rotate(180deg); }
+
+  .lang-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-lg);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+    padding: 6px;
+    min-width: 164px;
+    display: none;
+    flex-direction: column;
+    gap: 1px;
+    z-index: 500;
+  }
+
+  .lang-dropdown.open {
+    display: flex;
+    animation: dropdown-enter 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes dropdown-enter {
+    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .lang-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: var(--r-md);
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--t-fast);
+    text-align: left;
+    background: transparent;
+    border: none;
+    width: 100%;
+  }
+
+  .lang-option:hover { background: var(--bg-subtle); color: var(--text); }
+  .lang-option-active { background: var(--bg-subtle); color: var(--text); }
+  .lang-option-active .lang-option-code { color: var(--accent); }
+
+  .lang-option-code {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    min-width: 24px;
+    transition: var(--t-fast);
+  }
+
+  .lang-option:hover .lang-option-code { color: var(--accent); }
+  .lang-option-label { font-size: 13px; font-weight: 400; }
+
+  /* Mobile lang grid */
+  .lang-mobile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    margin: 4px 0;
+  }
+
+  .lang-mobile-opt {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 12px 8px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border-subtle);
+    font-size: 12px;
+    text-align: center;
+    background: var(--bg-subtle);
+    transition: all 0.15s ease;
+    cursor: pointer;
+  }
+
+  .lang-mobile-opt:hover { border-color: var(--border); background: var(--bg-subtle); }
+  .lang-mobile-opt .lang-option-code { font-size: 13px; font-weight: 700; display: block; color: var(--text); }
+  .lang-mobile-opt .lang-option-label { font-size: 10px; color: var(--text-tertiary); display: block; }
+
+  .lang-mobile-opt.lang-option-active { border-color: var(--accent); background: rgba(0, 113, 227, 0.07); }
+  .lang-mobile-opt.lang-option-active .lang-option-code { color: var(--accent); }
+</style>

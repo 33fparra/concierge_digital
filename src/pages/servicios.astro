@@ -1,0 +1,472 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const paquetes = [
+  {
+    id: 'ia-puro',
+    nombre: 'IA Puro',
+    tagline: 'Automatización completa. Costo mínimo.',
+    proporcion: '100% IA · 0% Humano',
+    accent: false,
+    features: [
+      'IA entrenada con tus datos (RAG)',
+      'Respuestas automáticas en todos tus canales',
+      'Panel de reporting con todas las interacciones',
+      'Supervisión semanal del equipo Argos Mind',
+      'Escalado automático a humano si es necesario',
+    ],
+    ideal: 'Preguntas frecuentes, confirmaciones de reserva, información de servicios y seguimiento de solicitudes estándar.',
+    limitacion: 'No apto para situaciones que requieran empatía, negociación o criterio ante imprevistos.',
+  },
+  {
+    id: 'esencial',
+    nombre: 'Esencial',
+    tagline: 'La IA trabaja. El humano decide lo que importa.',
+    proporcion: '1 parte humana · 2 partes IA',
+    accent: false,
+    features: [
+      'Todo lo del Paquete IA Puro',
+      '1 concierge humano en la franja de mayor demanda',
+      'Gestión de solicitudes complejas y quejas',
+      'Atención personalizada a clientes VIP',
+      'Handoff fluido IA → humano sin que el cliente lo note',
+      'Reporting diario con clasificación de incidencias',
+    ],
+    ideal: 'Hoteles boutique, agencias de viajes medianas y servicios con clientela mixta (standard + VIP).',
+    limitacion: null,
+  },
+  {
+    id: 'pro',
+    nombre: 'Pro',
+    tagline: 'Presencia humana real. IA como copiloto.',
+    proporcion: '2 partes humanas · 1 parte IA',
+    accent: true,
+    popular: true,
+    features: [
+      'Todo lo del Paquete Esencial',
+      '2 concierges humanos en rotación con cobertura extendida',
+      'IA como asistente en tiempo real del concierge',
+      'Integración con tu CRM o PMS',
+      'Revisión mensual de rendimiento con el cliente',
+      'Canal de comunicación dedicado con SLA garantizado',
+    ],
+    ideal: 'Hoteles de lujo, agencias VIP, servicios de concierge premium y real estate de alto valor.',
+    limitacion: null,
+  },
+  {
+    id: 'elite',
+    nombre: 'Élite',
+    tagline: 'El más alto nivel de presencia humana. Sin concesiones.',
+    proporcion: '100% Humano · IA como back-end invisible',
+    accent: false,
+    features: [
+      'Todo lo del Paquete Pro',
+      'Equipo de concierges senior con cobertura máxima',
+      'IA completamente invisible al cliente final',
+      'Account Manager dedicado',
+      'Reporting en tiempo real',
+      'Revisión quincenal de rendimiento',
+      'Personalización completa de protocolos de atención',
+    ],
+    ideal: 'Lujo ultra-premium, clubes privados, clientela UHNW y operaciones internacionales de alto riesgo reputacional.',
+    limitacion: null,
+  },
+];
+---
+
+<Layout
+  title="Paquetes de Concierge Digital Remoto con IA | Argos Mind"
+  description="Cuatro paquetes de concierge 100% remoto y digital para hoteles, agencias y servicios VIP. Desde automatización pura hasta equipo humano completo. Sin permanencia mínima."
+>
+
+  <section class="servicios-hero pt-nav">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="services.hero.eyebrow">Paquetes de servicio</span>
+        <h1 class="headline reveal reveal-delay-1" style="max-width: 680px; margin-top: 8px;">
+          <span data-i18n="services.hero.h1_1">Cuatro paquetes de concierge digital.</span><br>
+          <span data-i18n="services.hero.h1_2">Todos remotos. Todos con IA.</span><br>
+          <span style="color: var(--text-secondary);" data-i18n="services.hero.h1_3">Vos elegís cuánto humano necesitás.</span>
+        </h1>
+        <p class="body-lg reveal reveal-delay-2" style="max-width: 560px; margin-top: 20px;" data-i18n="services.hero.body">
+          Todos los paquetes operan 100% de forma remota y digital. La diferencia entre paquetes es cuánta intervención humana querés detrás de cada interacción.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-paquetes">
+    <div class="container">
+      <div class="paquetes-grid">
+        {paquetes.map((p, i) => (
+          <article class={`paquete-card ${p.accent ? 'paquete-card-accent' : ''} reveal reveal-delay-${i % 2}`}>
+
+            {p.popular && (
+              <div class="popular-badge" data-i18n="services.pkg.popular">Más popular</div>
+            )}
+
+            <div class="paquete-head">
+              <div class="paquete-meta">
+                <span class={`paquete-badge paquete-badge-${p.id}`} data-i18n={`services.pkg.${i}.proporcion`}>{p.proporcion}</span>
+              </div>
+              <h2 class="paquete-nombre" data-i18n={`services.pkg.${i}.nombre`}>{p.nombre}</h2>
+              <p class="paquete-tagline" data-i18n={`services.pkg.${i}.tagline`}>{p.tagline}</p>
+            </div>
+
+            <ul class="paquete-features">
+              {p.features.map((f, j) => (
+                <li class="paquete-feature">
+                  <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                    <path d="M2.5 7.5l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span data-i18n={`services.pkg.${i}.feature.${j}`}>{f}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p class="paquete-ideal" data-i18n={`services.pkg.${i}.ideal`}>{p.ideal}</p>
+
+            {p.limitacion && (
+              <p class="paquete-limitacion">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span data-i18n={`services.pkg.${i}.limitacion`}>{p.limitacion}</span>
+              </p>
+            )}
+
+            <a
+              href={`/contacto?paquete=${p.id}`}
+              class={`btn ${p.accent ? 'btn-primary' : 'btn-ghost'} paquete-cta`}
+            >
+              <span data-i18n={`services.pkg.${i}.cta`}>Consultar {p.nombre}</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-subtle section-guia">
+    <div class="container">
+      <div class="guia-header text-center reveal">
+        <span class="eyebrow" data-i18n="services.guide.eyebrow">Cómo elegir</span>
+        <h2 class="title reveal reveal-delay-1" style="margin-top: 8px;" data-i18n="services.guide.title">Tres preguntas para saber cuál te conviene.</h2>
+      </div>
+
+      <div class="preguntas-grid">
+        <div class="pregunta-item reveal">
+          <div class="pregunta-num">1</div>
+          <div class="pregunta-content">
+            <h3 class="pregunta-titulo" data-i18n="services.guide.q1.title">¿Cuántas consultas son repetitivas?</h3>
+            <div class="pregunta-opciones">
+              <div class="opcion">
+                <span class="opcion-pct" data-i18n="services.guide.q1.opt1.pct">+60%</span>
+                <span class="opcion-txt" data-i18n="services.guide.q1.opt1.txt">Paquete Esencial o IA Puro</span>
+              </div>
+              <div class="opcion">
+                <span class="opcion-pct" data-i18n="services.guide.q1.opt2.pct">−40%</span>
+                <span class="opcion-txt" data-i18n="services.guide.q1.opt2.txt">Paquete Pro o Élite</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pregunta-item reveal reveal-delay-1">
+          <div class="pregunta-num">2</div>
+          <div class="pregunta-content">
+            <h3 class="pregunta-titulo" data-i18n="services.guide.q2.title">¿Tu cliente valora percibir presencia humana?</h3>
+            <div class="pregunta-opciones">
+              <div class="opcion">
+                <span class="opcion-tag" data-i18n="services.guide.q2.opt1.tag">Siempre</span>
+                <span class="opcion-txt" data-i18n="services.guide.q2.opt1.txt">Paquete Élite</span>
+              </div>
+              <div class="opcion">
+                <span class="opcion-tag" data-i18n="services.guide.q2.opt2.tag">Solo en situaciones importantes</span>
+                <span class="opcion-txt" data-i18n="services.guide.q2.opt2.txt">Paquete Pro</span>
+              </div>
+              <div class="opcion">
+                <span class="opcion-tag" data-i18n="services.guide.q2.opt3.tag">No le importa si es eficiente</span>
+                <span class="opcion-txt" data-i18n="services.guide.q2.opt3.txt">Esencial o IA Puro</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pregunta-item reveal reveal-delay-2">
+          <div class="pregunta-num">3</div>
+          <div class="pregunta-content">
+            <h3 class="pregunta-titulo" data-i18n="services.guide.q3.title">¿Qué pasa si una consulta queda sin resolver bien?</h3>
+            <div class="pregunta-opciones">
+              <div class="opcion">
+                <span class="opcion-tag" data-i18n="services.guide.q3.opt1.tag">Consecuencias altas</span>
+                <span class="opcion-txt" data-i18n="services.guide.q3.opt1.txt">Paquete Pro o Élite</span>
+              </div>
+              <div class="opcion">
+                <span class="opcion-tag" data-i18n="services.guide.q3.opt2.tag">Consecuencias manejables</span>
+                <span class="opcion-txt" data-i18n="services.guide.q3.opt2.txt">Paquete Esencial</span>
+              </div>
+              <div class="opcion">
+                <span class="opcion-tag" data-i18n="services.guide.q3.opt3.tag">Consecuencias mínimas</span>
+                <span class="opcion-txt" data-i18n="services.guide.q3.opt3.txt">IA Puro</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guia-cta reveal" style="text-align: center; margin-top: 48px;">
+        <p class="body" style="max-width: 420px; margin: 0 auto 24px;" data-i18n="services.guide.cta.body">¿Todavía no estás seguro? Hablemos 20 minutos y te lo decimos nosotros.</p>
+        <a href="/contacto" class="btn btn-primary" data-i18n="services.guide.cta.btn">Hablar con el equipo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-cta-servicios">
+    <div class="container reveal" style="text-align: center;">
+      <h2 class="title" style="margin-bottom: 16px;" data-i18n="services.cta.h2">Activación en 72 horas. Sin permanencia mínima.</h2>
+      <p class="body" style="max-width: 440px; margin: 0 auto 32px;" data-i18n="services.cta.body">
+        Desde que firmás hasta que tu primer concierge está operativo pasan menos de 72 horas. Si en el primer mes no quedás conforme, no hay penalidad por cancelar.
+      </p>
+      <a href="/contacto" class="btn btn-primary" data-i18n="services.cta.btn">Empezar ahora</a>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  /* ===== HERO ===== */
+  .servicios-hero { padding: 72px 0 40px; }
+
+  /* ===== PAQUETES ===== */
+  .section-paquetes { padding: 0 0 var(--section-v); }
+
+  .paquetes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .paquete-card {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-xl);
+    padding: 36px 32px 32px;
+    background: var(--bg-card);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    transition: var(--t);
+    position: relative;
+  }
+
+  .paquete-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+  .paquete-card-accent {
+    border-color: var(--text);
+    background: var(--bg-dark);
+  }
+
+  .popular-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: var(--r-pill);
+    white-space: nowrap;
+  }
+
+  /* Cabecera */
+  .paquete-head { display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .paquete-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: var(--r-pill);
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    width: fit-content;
+  }
+
+  .paquete-card-accent .paquete-badge {
+    background: rgba(0,113,227,0.15);
+    color: #60a5fa;
+    border-color: rgba(0,113,227,0.3);
+  }
+
+  .paquete-nombre {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text);
+  }
+
+  .paquete-card-accent .paquete-nombre { color: white; }
+
+  .paquete-tagline { font-size: 14px; color: var(--text-tertiary); line-height: 1.4;
+  }
+  .paquete-card-accent .paquete-tagline { color: rgba(245,245,247,0.5); }
+
+  /* Features */
+  .paquete-features { display: flex; flex-direction: column;
+    gap: 10px; flex: 1; }
+
+  .paquete-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  .paquete-feature svg { color: var(--accent); margin-top: 1px; flex-shrink: 0;
+  }
+  .paquete-card-accent .paquete-feature { color: rgba(245,245,247,0.65); }
+  .paquete-card-accent .paquete-feature svg { color: #60a5fa;
+  }
+
+  /* Ideal */
+  .paquete-ideal {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    line-height: 1.55;
+    padding: 14px;
+    background: var(--bg-subtle);
+    border-radius: var(--r-md);
+  }
+
+  .paquete-card-accent .paquete-ideal { background: rgba(255,255,255,0.06); color: rgba(245,245,247,0.45);
+  }
+
+  /* Limitación */
+  .paquete-limitacion {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-tertiary);
+    line-height: 1.5;
+    padding: 12px 14px;
+    background: rgba(0,0,0,0.03);
+    border-radius: var(--r-md);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .paquete-limitacion svg { flex-shrink: 0; margin-top: 1px; }
+
+  /* CTA */
+  .paquete-cta { width: 100%;
+    justify-content: center; }
+
+  .paquete-card-accent .btn-ghost {
+    border-color: rgba(255,255,255,0.2);
+    color: white;
+  }
+  .paquete-card-accent .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+
+  /* ===== GUÍA ===== */
+  .section-guia { padding: var(--section-v) 0;
+  }
+  .guia-header { margin-bottom: 56px; }
+  .guia-header .eyebrow { display: block; margin-bottom: 12px;
+  }
+
+  .preguntas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+
+  .pregunta-item {
+    background: white;
+    padding: 36px 28px;
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .pregunta-item:last-child { border-right: none; }
+
+  .pregunta-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  .pregunta-content { flex: 1; }
+
+  .pregunta-titulo {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+
+  .pregunta-opciones { display: flex; flex-direction: column; gap: 10px;
+  }
+
+  .opcion {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    background: var(--bg-subtle);
+    border-radius: var(--r-md);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .opcion-pct { font-size: 14px; font-weight: 700; color: var(--accent); }
+  .opcion-tag { font-size: 12px;
+    color: var(--text-tertiary); }
+  .opcion-txt { font-size: 13px; font-weight: 500; color: var(--text);
+  }
+
+  /* ===== CTA FINAL ===== */
+  .section-cta-servicios { padding: var(--section-v) 0;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .paquetes-grid { grid-template-columns: 1fr;
+      max-width: 520px; margin: 0 auto; }
+    .preguntas-grid { grid-template-columns: 1fr;
+    }
+    .pregunta-item { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+    .pregunta-item:last-child { border-bottom: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .paquete-card { padding: 28px 24px; }
+  }
+</style>

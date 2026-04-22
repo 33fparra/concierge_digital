@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "Bash(ls -la firebase.json .firebaserc)",
+      "Bash(firebase --version)",
+      "Bash(npm install:*)",
+      "Bash(firebase login:*)"
+    ]
+  }
+}

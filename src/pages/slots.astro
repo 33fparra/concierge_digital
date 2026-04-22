@@ -1,0 +1,537 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const slots = [
+  {
+    id: 'alpha',
+    name: 'Alpha Slot',
+    tagline: 'Para empezar sin comprometer calidad.',
+    hours: '10h',
+    schedule: 'Lunes a Viernes',
+    price: '2.400',
+    period: 'mes',
+    accent: false,
+    features: [
+      'Cobertura 10h diarias, L–V',
+      '2 profesionales en rotación',
+      'IA entrenada con tus datos (RAG)',
+      'Reporting semanal de operaciones',
+      'Canal de comunicación dedicado',
+      'Onboarding en 72h',
+    ],
+    ideal: 'Negocios con operativa concentrada entre semana y flujo moderado de clientes.',
+  },
+  {
+    id: 'delta',
+    name: 'Delta Slot',
+    tagline: 'Cobertura total los 7 días.',
+    hours: '16h',
+    schedule: '7 días / semana',
+    price: '4.200',
+    period: 'mes',
+    accent: true,
+    features: [
+      'Cobertura 16h diarias, 7 días',
+      '3 profesionales en rotación',
+      'IA entrenada con tus datos (RAG)',
+      'Reporting diario de operaciones',
+      'Canal de comunicación dedicado',
+      'Integración con tu CRM/PMS',
+      'Revisión mensual de rendimiento',
+    ],
+    ideal: 'Hoteles, agencias y servicios que operan durante el fin de semana o con alta demanda vespertina.',
+  },
+  {
+    id: 'omega',
+    name: 'Omega Slot',
+    tagline: 'Cobertura absoluta. Sin interrupciones.',
+    hours: '24/7',
+    schedule: 'Sin límites',
+    price: '6.500',
+    period: 'mes',
+    accent: false,
+    features: [
+      'Cobertura 24h los 365 días del año',
+      '4+ profesionales en rotación',
+      'IA entrenada con tus datos (RAG)',
+      'Reporting en tiempo real',
+      'Canal prioritario con SLA garantizado',
+      'Integración completa con tus sistemas',
+      'Revisión quincenal de rendimiento',
+      'Account Manager dedicado',
+    ],
+    ideal: 'Operaciones internacionales, lujo y cualquier servicio donde el tiempo de respuesta tiene coste directo.',
+  },
+];
+---
+
+<Layout
+  title="Los Slots — Argos Mind"
+  description="Alpha (10h L-V), Delta (16h 7/7) y Omega (24/7). Tres niveles de cobertura cognitiva para tu negocio."
+>
+
+  <section class="slots-hero pt-nav">
+    <div class="container">
+      <div class="slots-hero-inner reveal">
+        <span class="eyebrow" data-i18n="slots.hero.eyebrow">Disponibilidad</span>
+        <h1 class="headline reveal reveal-delay-1">
+          <span data-i18n="slots.hero.h1_1">Tres niveles.</span><br>
+          <span data-i18n="slots.hero.h1_2">Un estándar de calidad.</span>
+        </h1>
+        <p class="body-lg reveal reveal-delay-2" style="max-width: 520px; margin-top: 20px;" data-i18n="slots.hero.body">
+          Elige el nivel de cobertura que se adapta a tu operativa. Todos los slots comparten el mismo modelo cognitivo y la misma precisión con IA.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-slots">
+    <div class="container">
+      <div class="slots-list">
+        {slots.map((slot, i) => (
+          <article class={`slot-card ${slot.accent ? 'slot-card-accent' : ''} reveal reveal-delay-${i}`}>
+
+            <div class="slot-head">
+              <div class="slot-meta">
+             <span class={`slot-badge slot-badge-${slot.id}`} data-i18n={`slot.${i}.hours`}>{slot.hours}</span>
+
+<span class="slot-price-amount" data-i18n={`slot.${i}.price`}>{slot.price}</span>
+</div>
+              <div class="slot-name-block">
+                <h2 class="slot-name" data-i18n={`slot.${i}.name`}>{slot.name}</h2>
+                <p class="slot-tagline" data-i18n={`slot.${i}.tagline`}>{slot.tagline}</p>
+              </div>
+            </div>
+
+            <div class="slot-price-block">
+              <span class="slot-price-currency">€</span>
+              <span class="slot-price-amount">{slot.price}</span>
+              <span class="slot-price-period">/ <span data-i18n={`slot.${i}.period`}>{slot.period}</span></span>
+            </div>
+
+            <ul class="slot-features">
+              {slot.features.map((feature, j) => (
+                <li class="slot-feature">
+                  <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                    <path d="M2.5 7.5l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span data-i18n={`slot.${i}.feature.${j}`}>{feature}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p class="slot-ideal" data-i18n={`slot.${i}.ideal`}>
+              {slot.ideal}
+            </p>
+
+            <a
+              href={`/contacto?slot=${slot.id}`}
+              class={`btn ${slot.accent ? 'btn-primary' : 'btn-ghost'} slot-cta`}
+            >
+              <span data-i18n={`slot.${i}.cta`}>Solicitar {slot.name}</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-subtle section-tecnico">
+    <div class="container">
+      <div class="tecnico-grid">
+        <div class="reveal">
+          <span class="eyebrow" data-i18n="slots.tech.eyebrow">Cómo funciona</span>
+          <h2 class="title reveal reveal-delay-1" style="margin-top: 8px; margin-bottom: 20px;">
+            <span data-i18n="slots.tech.h2_1">La rotación que garantiza</span><br>
+            <span data-i18n="slots.tech.h2_2">la frescura mental.</span>
+          </h2>
+          <p class="body reveal reveal-delay-2" data-i18n="slots.tech.body1">
+            Cada slot se construye con turnos escalonados de profesionales para que
+            en ningún momento la persona que atiende tu negocio esté en su hora de
+            menor rendimiento cognitivo.
+          </p>
+          <p class="body reveal reveal-delay-3" style="margin-top: 16px;" data-i18n="slots.tech.body2">
+            Combinamos bloques de máxima concentración (4–6h) con períodos de
+            transición y recuperación, garantizando que la cobertura nunca cae por
+            debajo del umbral de precisión que tu negocio requiere.
+          </p>
+        </div>
+        <div class="tecnico-visual reveal reveal-delay-2">
+          <div class="rotation-diagram">
+            <div class="rotation-header">
+              <span class="caption" data-i18n="slots.tech.diagram_label">Ejemplo: Delta Slot · 16h / día</span>
+            </div>
+            <div class="rotation-block block-a">
+              <span class="rb-label" data-i18n="slots.tech.turn_a_label">Turno A</span>
+              <span class="rb-time" data-i18n="slots.tech.turn_a_time">07:00 – 15:00</span>
+              <div class="rb-bar">
+                <div class="rb-fill" style="--fill: 100%"></div>
+              </div>
+            </div>
+            <div class="rotation-block block-b">
+              <span class="rb-label" data-i18n="slots.tech.turn_b_label">Turno B</span>
+              <span class="rb-time" data-i18n="slots.tech.turn_b_time">11:00 – 19:00</span>
+              <div class="rb-bar">
+                <div class="rb-fill" style="--fill: 100%"></div>
+              </div>
+            </div>
+            <div class="rotation-block block-c">
+              <span class="rb-label" data-i18n="slots.tech.turn_c_label">Turno C</span>
+              <span class="rb-time" data-i18n="slots.tech.turn_c_time">15:00 – 23:00</span>
+              <div class="rb-bar">
+                <div class="rb-fill" style="--fill: 100%"></div>
+              </div>
+            </div>
+            <div class="rotation-note">
+              <span class="caption" data-i18n="slots.tech.note">Solapamiento de 1h entre turnos garantiza continuidad sin fricción.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-cta-slots">
+    <div class="container reveal" style="text-align: center;">
+      <h2 class="title" style="margin-bottom: 16px;" data-i18n="slots.cta.h2">¿No estás seguro de qué slot necesitas?</h2>
+      <p class="body" style="max-width: 440px; margin: 0 auto 32px;" data-i18n="slots.cta.body">
+        Hablamos 20 minutos, analizamos tu operativa y te decimos cuál es el nivel correcto para tu negocio.
+      </p>
+      <a href="/contacto" class="btn btn-primary" data-i18n="slots.cta.btn">Hablar con el equipo</a>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  /* ===== HERO ===== */
+  .slots-hero {
+    padding: 72px 0 40px;
+  }
+
+  /* ===== LISTA DE SLOTS ===== */
+  .section-slots {
+    padding: 0 0 var(--section-v);
+  }
+
+  .slots-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .slot-card {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-xl);
+    padding: 36px 32px 32px;
+    background: var(--bg-card);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    transition: var(--t);
+  }
+
+  .slot-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .slot-card-accent {
+    border-color: var(--text);
+    background: var(--bg-dark);
+  }
+
+  /* Cabecera */
+  .slot-head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .slot-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .slot-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 12px;
+    border-radius: var(--r-pill);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .slot-badge-alpha {
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+
+  .slot-badge-delta {
+    background: var(--accent);
+    color: white;
+  }
+
+  .slot-card-accent .slot-badge-delta {
+    background: rgba(0, 113, 227, 0.18);
+    color: #60a5fa;
+    border: 1px solid rgba(0, 113, 227, 0.3);
+  }
+
+  .slot-badge-omega {
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+
+  .slot-schedule {
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+
+  .slot-card-accent .slot-schedule {
+    color: rgba(245,245,247,0.45);
+  }
+
+  .slot-name {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text);
+  }
+
+  .slot-card-accent .slot-name {
+    color: white;
+  }
+
+  .slot-tagline {
+    font-size: 14px;
+    color: var(--text-tertiary);
+    margin-top: 4px;
+  }
+
+  .slot-card-accent .slot-tagline {
+    color: rgba(245,245,247,0.5);
+  }
+
+  /* Precio */
+  .slot-price-block {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .slot-card-accent .slot-price-block {
+    border-bottom-color: rgba(255,255,255,0.1);
+  }
+
+  .slot-price-currency {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    align-self: flex-start;
+    margin-top: 6px;
+  }
+
+  .slot-price-amount {
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .slot-card-accent .slot-price-amount,
+  .slot-card-accent .slot-price-currency {
+    color: white;
+  }
+
+  .slot-price-period {
+    font-size: 16px;
+    color: var(--text-tertiary);
+    margin-left: 4px;
+  }
+
+  .slot-card-accent .slot-price-period {
+    color: rgba(245,245,247,0.45);
+  }
+
+  /* Features */
+  .slot-features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .slot-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  .slot-feature svg {
+    color: var(--accent);
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .slot-card-accent .slot-feature {
+    color: rgba(245,245,247,0.65);
+  }
+
+  .slot-card-accent .slot-feature svg {
+    color: #60a5fa;
+  }
+
+  /* Ideal */
+  .slot-ideal {
+    font-size: 13px;
+    color: var(--text-tertiary);
+    line-height: 1.5;
+    padding: 14px;
+    background: var(--bg-subtle);
+    border-radius: var(--r-md);
+  }
+
+  .slot-ideal strong {
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .slot-card-accent .slot-ideal {
+    background: rgba(255,255,255,0.06);
+    color: rgba(245,245,247,0.45);
+  }
+
+  .slot-card-accent .slot-ideal strong {
+    color: rgba(245,245,247,0.6);
+  }
+
+  /* CTA */
+  .slot-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .slot-card-accent .btn-ghost {
+    border-color: rgba(255,255,255,0.2);
+    color: white;
+  }
+
+  .slot-card-accent .btn-ghost:hover {
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* ===== TÉCNICO ===== */
+  .section-tecnico {
+    padding: var(--section-v) 0;
+  }
+
+  .tecnico-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .rotation-diagram {
+    background: white;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-lg);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .rotation-header {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .rotation-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .rb-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .rb-time {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .rb-bar {
+    height: 8px;
+    background: var(--bg-subtle);
+    border-radius: var(--r-pill);
+    overflow: hidden;
+  }
+
+  .rb-fill {
+    height: 100%;
+    width: var(--fill, 100%);
+    border-radius: var(--r-pill);
+    background: var(--text);
+  }
+
+  .block-b .rb-fill { background: var(--accent); }
+  .block-c .rb-fill { background: var(--text-secondary);
+  }
+
+  .rotation-note {
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  /* ===== CTA FINAL ===== */
+  .section-cta-slots {
+    padding: var(--section-v) 0;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .slots-list {
+      grid-template-columns: 1fr;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .tecnico-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .slot-card {
+      padding: 28px 24px;
+    }
+
+    .slot-price-amount {
+      font-size: 44px;
+    }
+  }
+</style>

@@ -1,0 +1,322 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const paqueteParam = Astro.url.searchParams.get('paquete') || '';
+const paquetes = [
+  { id: 'ia-puro',  label: 'IA Puro — 100% IA' },
+  { id: 'esencial', label: 'Esencial — 1/3 humano' },
+  { id: 'pro',      label: 'Pro — 2/3 humano (más popular)' },
+  { id: 'elite',    label: 'Élite — 100% humano' },
+];
+---
+
+<Layout
+  title="Contacto | Hablar con el Equipo | Argos Mind"
+  description="Contanos sobre tu negocio y te respondemos en menos de 24 horas con una propuesta adaptada a tu operativa. Sin compromiso."
+>
+
+  <section class="contacto-hero pt-nav">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="contact.hero.eyebrow">Siguiente paso</span>
+        <h1 class="headline reveal reveal-delay-1" style="max-width: 560px; margin-top: 8px;" data-i18n="contact.hero.headline">
+          Contanos sobre<br>tu negocio.
+        </h1>
+        <p class="body-lg reveal reveal-delay-2" style="max-width: 480px; margin-top: 20px;" data-i18n="contact.hero.body">
+          No hay formularios interminables ni demos genéricas. Nos contás qué necesitás, nosotros te decimos si podemos ayudarte y cómo. Respuesta en menos de 24 horas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacto-main">
+    <div class="container contacto-grid">
+
+      <div class="wa-main reveal">
+
+        <div class="wa-card">
+          <div class="wa-card-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </div>
+          <div class="wa-card-body">
+            <h2 class="wa-card-title" data-i18n="contact.wa.title">Escribinos directamente por WhatsApp</h2>
+            <p class="wa-card-desc" data-i18n="contact.wa.desc">
+              La forma más rápida de hablar con nosotros. Normalmente respondemos en minutos durante el horario de atención. Contanos qué necesitás y te decimos qué paquete se adapta mejor.
+            </p>
+            <a
+              href="https://wa.me/355688386450?text=Hola%2C%20me%20interesa%20saber%20m%C3%A1s%20sobre%20los%20servicios%20de%20Argos%20Mind."
+              class="btn btn-primary wa-card-cta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              <span data-i18n="contact.wa.btn">Abrir WhatsApp</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="transform: rotate(-45deg);">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <p class="wa-card-note" data-i18n="contact.wa.note">Sin spam. Sin llamadas no solicitadas. Solo una respuesta honesta sobre si podemos ayudarte.</p>
+          </div>
+        </div>
+
+        <div class="sugerencias">
+          <p class="sugerencias-title" data-i18n="contact.sug.title">Podés contarnos sobre:</p>
+          <div class="sugerencias-grid">
+            <a href="https://wa.me/355688386450?text=Hola%2C%20tengo%20un%20hotel%20y%20quiero%20saber%20qu%C3%A9%20paquete%20de%20concierge%20se%20adapta%20a%20mi%20operativa." class="sugerencia-btn" target="_blank" rel="noopener noreferrer" data-i18n="contact.sug.btn1">
+              Mi hotel o alojamiento
+            </a>
+            <a href="https://wa.me/355688386450?text=Hola%2C%20tengo%20una%20agencia%20de%20viajes%20y%20quiero%20saber%20c%C3%B3mo%20puede%20ayudarme%20Argos%20Mind." class="sugerencia-btn" target="_blank" rel="noopener noreferrer" data-i18n="contact.sug.btn2">
+              Mi agencia de viajes
+            </a>
+            <a href="https://wa.me/355688386450?text=Hola%2C%20ofrezco%20servicios%20VIP%20y%20necesito%20cobertura%20de%20concierge%20digital." class="sugerencia-btn" target="_blank" rel="noopener noreferrer" data-i18n="contact.sug.btn3">
+              Mis servicios VIP
+            </a>
+            <a href="https://wa.me/355688386450?text=Hola%2C%20quiero%20capacitar%20a%20mi%20equipo%20en%20el%20uso%20de%20IA." class="sugerencia-btn" target="_blank" rel="noopener noreferrer" data-i18n="contact.sug.btn4">
+              Capacitar a mi equipo en IA
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="contacto-sidebar">
+
+        <div class="sidebar-slots reveal">
+          <p class="sidebar-slots-title" data-i18n="contact.sb.slots_title">Resumen de paquetes</p>
+          <div class="ss-list">
+            <div class="ss-item">
+              <div class="ss-dot" style="background: rgba(110,110,115,0.5);"></div>
+              <div>
+                <p class="ss-name" data-i18n="contact.sb.slot1.name">IA Puro</p>
+                <p class="ss-detail" data-i18n="contact.sb.slot1.detail">100% IA · Automatización completa</p>
+              </div>
+            </div>
+            <div class="ss-item">
+              <div class="ss-dot" style="background: rgba(110,110,115,0.8);"></div>
+              <div>
+                <p class="ss-name" data-i18n="contact.sb.slot2.name">Esencial</p>
+                <p class="ss-detail" data-i18n="contact.sb.slot2.detail">1/3 humano · 2/3 IA</p>
+              </div>
+            </div>
+            <div class="ss-item">
+              <div class="ss-dot" style="background: var(--accent);"></div>
+              <div>
+                <p class="ss-name"><span data-i18n="contact.sb.slot3.name">Pro</span> <span class="ss-popular" data-i18n="contact.sb.slot3.tag">popular</span></p>
+                <p class="ss-detail" data-i18n="contact.sb.slot3.detail">2/3 humano · 1/3 IA</p>
+              </div>
+            </div>
+            <div class="ss-item">
+              <div class="ss-dot" style="background: var(--text);"></div>
+              <div>
+                <p class="ss-name" data-i18n="contact.sb.slot4.name">Élite</p>
+                <p class="ss-detail" data-i18n="contact.sb.slot4.detail">100% humano · IA invisible</p>
+              </div>
+            </div>
+          </div>
+          <a href="/servicios" class="btn-text" style="margin-top: 16px; font-size: 14px; display: inline-flex;">
+            <span data-i18n="contact.sb.slots_btn">Ver detalle completo</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="sidebar-timing reveal reveal-delay-1">
+          <div class="timing-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span data-i18n="contact.sb.timing.0">Respuesta en menos de 24h</span>
+          </div>
+          <div class="timing-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="contact.sb.timing.1">Activación posible en 72h</span>
+          </div>
+          <div class="timing-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span data-i18n="contact.sb.timing.2">Sin permanencia mínima</span>
+          </div>
+          <div class="timing-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span data-i18n="contact.sb.timing.3">100% remoto — sin presencia física</span>
+          </div>
+        </div>
+
+        <div class="sidebar-capacitacion reveal reveal-delay-2">
+          <p class="sidebar-cap-title" data-i18n="contact.sb.cap_title">¿También te interesa capacitar a tu equipo?</p>
+          <p class="sidebar-cap-desc" data-i18n="contact.sb.cap_desc">Tenemos un servicio independiente de formación en IA para equipos hoteleros y de agencias.</p>
+          <a href="/capacitacion" class="btn-text" style="font-size: 14px; display: inline-flex; margin-top: 8px;">
+            <span data-i18n="contact.sb.cap_btn">Ver Capacitación</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+      </aside>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  /* ===== HERO ===== */
+  .contacto-hero { padding: 72px 0 48px; }
+
+  /* ===== MAIN ===== */
+  .contacto-main { padding: 0 0 var(--section-v); }
+
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 64px;
+    align-items: start;
+  }
+
+  /* ===== WhatsApp principal ===== */
+  .wa-main { display: flex; flex-direction: column; gap: 24px; }
+
+  .wa-card {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-xl);
+    padding: 40px;
+    background: var(--bg-card);
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+  }
+
+  .wa-card-icon {
+    width: 56px; height: 56px;
+    border-radius: var(--r-lg);
+    background: #25d36615;
+    color: #25d366;
+    border: 1px solid #25d36625;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .wa-card-body { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+
+  .wa-card-title { font-size: 22px; font-weight: 700;
+    letter-spacing: -0.025em; color: var(--text); }
+
+  .wa-card-desc { font-size: 15px; line-height: 1.65; color: var(--text-secondary);
+  }
+
+  .wa-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    font-size: 16px;
+    padding: 14px 28px;
+  }
+
+  .wa-card-note { font-size: 13px; color: var(--text-tertiary); line-height: 1.5;
+  }
+
+  /* Sugerencias */
+  .sugerencias { }
+
+  .sugerencias-title { font-size: 13px; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase;
+    letter-spacing: 0.07em; margin-bottom: 14px; }
+
+  .sugerencias-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  }
+
+  .sugerencia-btn {
+    padding: 14px 16px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-md);
+    font-size: 14px;
+    color: var(--text-secondary);
+    background: var(--bg-subtle);
+    text-decoration: none;
+    text-align: center;
+    transition: var(--t);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .sugerencia-btn:hover {
+    border-color: var(--border);
+    background: var(--bg);
+    color: var(--text);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ===== SIDEBAR ===== */
+  .contacto-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: calc(var(--nav-height) + 24px);
+  }
+
+  .sidebar-slots { border: 1px solid var(--border-subtle); border-radius: var(--r-lg); padding: 24px; background: white;
+  }
+
+  .sidebar-slots-title { font-size: 12px; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px;
+  }
+
+  .ss-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .ss-item { display: flex; align-items: center; gap: 12px;
+  }
+
+  .ss-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  .ss-name { font-size: 14px; font-weight: 500;
+    color: var(--text); display: flex; align-items: center; gap: 6px; }
+  .ss-popular { font-size: 10px; font-weight: 600; color: var(--accent); background: rgba(0,113,227,0.08);
+    padding: 2px 7px; border-radius: var(--r-pill); text-transform: uppercase; letter-spacing: 0.05em; }
+  .ss-detail { font-size: 13px; color: var(--text-secondary);
+  }
+
+  .sidebar-timing { padding: 20px 24px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: var(--r-lg); display: flex; flex-direction: column;
+    gap: 12px; }
+
+  .timing-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-secondary);
+  }
+  .timing-row svg { color: var(--text-tertiary); flex-shrink: 0; }
+
+  .sidebar-capacitacion { padding: 20px 24px; background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle); border-radius: var(--r-lg); display: flex; flex-direction: column; gap: 8px; }
+
+  .sidebar-cap-title { font-size: 14px; font-weight: 600;
+    color: var(--text); line-height: 1.4; }
+  .sidebar-cap-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .contacto-grid { grid-template-columns: 1fr;
+      gap: 40px; }
+    .contacto-sidebar { position: static; }
+    .wa-card { flex-direction: column; gap: 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .wa-card { padding: 24px;
+    }
+    .sugerencias-grid { grid-template-columns: 1fr; }
+  }
+</style>
